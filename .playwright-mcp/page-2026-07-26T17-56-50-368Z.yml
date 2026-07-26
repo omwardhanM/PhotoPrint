@@ -1,0 +1,77 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - heading "Source Image" [level=2] [ref=e6]
+      - generic [ref=e7] [cursor=pointer]:
+        - generic [ref=e12]: Click or Drag & Drop
+        - generic [ref=e13]: JPG, PNG, HEIC
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - heading "Print Queue" [level=2] [ref=e16]
+        - generic [ref=e17]: 0 items
+      - generic [ref=e18]: Queue is empty
+      - generic [ref=e20] [cursor=pointer]:
+        - checkbox "Auto-Fill Single Page Automatically calculates quantities to perfectly pack 1 sheet" [checked] [ref=e21]
+        - generic [ref=e22]:
+          - generic [ref=e23]: Auto-Fill Single Page
+          - generic [ref=e24]: Automatically calculates quantities to perfectly pack 1 sheet
+      - button "Generate Layout" [disabled] [ref=e25]
+  - generic [ref=e26]:
+    - generic [ref=e27]:
+      - button "Crop Tool" [ref=e28] [cursor=pointer]
+      - button "PDF Preview" [ref=e29] [cursor=pointer]
+    - generic [ref=e30]: Upload an image to start cropping.
+  - generic [ref=e33]:
+    - heading "Output Settings" [level=2] [ref=e34]
+    - generic [ref=e35]:
+      - generic [ref=e36]: Paper Size
+      - combobox [ref=e37] [cursor=pointer]:
+        - option "A4 (210x297mm)" [selected]
+        - option "A3 (297x420mm)"
+        - option "US Letter (216x279mm)"
+        - option "US Legal (216x356mm)"
+        - option "4x6\" Photo (102x152mm)"
+    - generic [ref=e38]:
+      - generic [ref=e39]: Orientation
+      - generic [ref=e40]:
+        - generic [ref=e41] [cursor=pointer]:
+          - radio "Portrait" [checked] [ref=e42]
+          - generic [ref=e43]: Portrait
+        - generic [ref=e44] [cursor=pointer]:
+          - radio "Landscape" [ref=e45]
+          - generic [ref=e46]: Landscape
+    - generic [ref=e47]:
+      - generic [ref=e48]: Cut Line Style
+      - generic [ref=e49]:
+        - generic [ref=e50] [cursor=pointer]:
+          - radio "None" [ref=e51]
+          - generic [ref=e52]: None
+        - generic [ref=e53] [cursor=pointer]:
+          - radio "Dashed Grid" [checked] [ref=e54]
+          - generic [ref=e55]: Dashed Grid
+        - generic [ref=e56] [cursor=pointer]:
+          - radio "Corner Marks" [ref=e57]
+          - generic [ref=e58]: Corner Marks
+    - generic [ref=e60] [cursor=pointer]:
+      - checkbox "Photo Frame Adds a 0.2mm solid black border on photo edge" [checked] [ref=e61]
+      - generic [ref=e62]:
+        - generic [ref=e63]: Photo Frame
+        - generic [ref=e64]: Adds a 0.2mm solid black border on photo edge
+    - generic [ref=e65]:
+      - generic [ref=e66]: Export Quality
+      - generic [ref=e67]:
+        - generic [ref=e68] [cursor=pointer]:
+          - radio "fast" [ref=e69]
+          - generic [ref=e70]: fast
+        - generic [ref=e71] [cursor=pointer]:
+          - radio "good" [ref=e72]
+          - generic [ref=e73]: good
+        - generic [ref=e74] [cursor=pointer]:
+          - radio "best" [ref=e75]
+          - generic [ref=e76]: best
+        - generic [ref=e77] [cursor=pointer]:
+          - radio "original" [checked] [ref=e78]
+          - generic [ref=e79]: original
+        - generic [ref=e80] [cursor=pointer]:
+          - radio "custom" [ref=e81]
+          - generic [ref=e82]: custom
