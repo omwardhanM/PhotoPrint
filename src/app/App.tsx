@@ -1,132 +1,127 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Upload } from '../features/upload/Upload';
 import { Crop } from '../features/crop/Crop';
 import { Export } from '../features/pdf/Export';
 import { useAppStore } from './store';
-import type { PrintItem } from '../shared/types';
 
-function App() {
-  const [selectedImageId, setSelectedImageId] = useState<string | null>(null);
-
+export default function App() {
   const sourceImages = useAppStore((state) => state.sourceImages);
   const removeSourceImage = useAppStore((state) => state.removeSourceImage);
-  
-  const editedImages = useAppStore((state) => state.editedImages);
-  const removeEditedImage = useAppStore((state) => state.removeEditedImage);
-  const addPrintItem = useAppStore((state) => state.addPrintItem);
 
-  // Auto-select the first image if nothing is selected and images exist
-  useEffect(() => {
-    if (!selectedImageId && sourceImages.length > 0) {
-      setSelectedImageId(sourceImages[0].id);
-    } else if (sourceImages.length === 0) {
-      setSelectedImageId(null);
-    }
-  }, [sourceImages, selectedImageId]);
+  const [selectedImageId, setSelectedImageId] = useState<string | null>(null);
+
+  // Auto-select first image if none selected
+  if (!selectedImageId && sourceImages.length > 0) {
+    setSelectedImageId(sourceImages[0].id);
+  } else if (selectedImageId && !sourceImages.find(img => img.id === selectedImageId)) {
+    setSelectedImageId(sourceImages.length > 0 ? sourceImages[0].id : null);
+  }
 
   const selectedImage = sourceImages.find(img => img.id === selectedImageId);
 
-  const handleQueueCrop = (editedImageId: string) => {
-    const editedImage = editedImages.find(img => img.id === editedImageId);
-    if (!editedImage) return;
-
-    const item: PrintItem = {
-      id: crypto.randomUUID(),
-      editedImageId,
-      targetDimensions: editedImage.targetDimensions, 
-      copies: 1, // Will be overridden by auto-fill logic in Export
-    };
-    addPrintItem(item);
-  };
-
   return (
-    <div style={{ maxWidth: '800px', margin: '0 auto', padding: '40px 20px' }}>
-      <h1 style={{ marginBottom: '30px' }}>A4 Passport Photo Generator (Engine First Mode)</h1>
+    <div className="flex h-screen w-full bg-zinc-950 text-zinc-100 overflow-hidden font-sans">
       
-      <Upload />
-
-      {selectedImage && (
-        <Crop 
-          key={selectedImage.id} 
-          sourceImage={selectedImage} 
-          onCropGenerated={() => {
-            const currentIndex = sourceImages.findIndex(img => img.id === selectedImageId);
-            if (currentIndex >= 0 && currentIndex < sourceImages.length - 1) {
-              setSelectedImageId(sourceImages[currentIndex + 1].id);
-            }
-          }}
-        />
-      )}
-
-      <Export />
-
-      <div style={{ border: '1px solid #444', borderRadius: '8px', padding: '20px', background: '#222', marginBottom: '30px' }}>
-        <h2 style={{ fontSize: '1.2rem', marginBottom: '15px' }}>Global State Debug: Source Images</h2>
-        {sourceImages.length === 0 ? (
-          <p>No images uploaded yet.</p>
-        ) : (
-          <ul style={{ listStyle: 'none', padding: 0 }}>
-            {sourceImages.map((img) => (
-              <li key={img.id} style={{ display: 'flex', alignItems: 'center', gap: '15px', marginBottom: '10px', borderBottom: '1px solid #444', paddingBottom: '10px' }}>
-                <img 
-                  src={img.url} 
-                  alt={img.filename} 
-                  style={{ width: '100px', height: '100px', objectFit: 'contain', background: '#333' }} 
-                />
-                <div>
-                  <p><strong>ID:</strong> {img.id}</p>
-                  <p><strong>Filename:</strong> {img.filename}</p>
-                  <p><strong>Dimensions:</strong> {img.width}x{img.height}</p>
-                  <p><strong>Type:</strong> {img.mimeType}</p>
-                  <p><strong>Size:</strong> {(img.size / 1024).toFixed(1)} KB</p>
-                  <div style={{ display: 'flex', gap: '10px', marginTop: '10px' }}>
-                    <button 
-                      onClick={() => setSelectedImageId(img.id)}
-                      style={{ background: selectedImageId === img.id ? '#00aa00' : '#333' }}
-                    >
-                      {selectedImageId === img.id ? 'Selected' : 'Select'}
+      {/* LEFT SIDEBAR: UPLOAD & GALLERY */}
+      <div className="w-[340px] lg:w-[370px] h-full flex flex-col border-r border-zinc-800 bg-zinc-900/50 overflow-y-auto custom-scrollbar z-10 shadow-xl shrink-0">
+        
+        {/* HEADER */}
+        <div className="p-6 border-b border-zinc-800 bg-zinc-900 sticky top-0 z-20 flex flex-col gap-1">
+          <h1 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-blue-500">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            Passport Photo Generator
+          </h1>
+          <p className="text-sm text-zinc-400 font-medium">Fast, simple PDF layouts for printing.</p>
+        </div>
+        
+        <div className="flex-1 flex flex-col p-6 gap-8">
+          
+          <section>
+            <h2 className="text-sm font-semibold text-zinc-300 uppercase tracking-wider mb-4">1. Upload Image</h2>
+            <Upload />
+          </section>
+          
+          {sourceImages.length > 0 && (
+            <section className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 shadow-sm">
+              <h2 className="text-sm font-semibold text-zinc-300 uppercase tracking-wider mb-3">Your Images</h2>
+              <ul className="space-y-3">
+                {sourceImages.map((img) => (
+                  <li key={img.id} className={`flex items-center gap-4 p-3 rounded-lg border transition-all duration-200 cursor-pointer ${selectedImageId === img.id ? 'border-blue-500 bg-blue-500/10 shadow-[0_0_15px_rgba(59,130,246,0.1)]' : 'border-zinc-800 bg-zinc-950 hover:border-zinc-600'}`} onClick={() => setSelectedImageId(img.id)}>
+                    <div className="w-14 h-14 bg-zinc-900 rounded flex-shrink-0 overflow-hidden shadow-inner">
+                      <img src={img.url} className="w-full h-full object-cover" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium text-zinc-200 truncate mb-1">{img.filename}</p>
+                      <p className="text-xs text-zinc-500">{(img.size / 1024).toFixed(0)} KB</p>
+                    </div>
+                    <button onClick={(e) => { e.stopPropagation(); removeSourceImage(img.id); }} className="p-2 text-zinc-500 hover:text-red-400 hover:bg-red-400/10 rounded-md transition-colors" title="Remove image">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                      </svg>
                     </button>
-                    <button onClick={() => removeSourceImage(img.id)}>Remove</button>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+        </div>
       </div>
 
-      <div style={{ border: '1px solid #444', borderRadius: '8px', padding: '20px', background: '#222' }}>
-        <h2 style={{ fontSize: '1.2rem', marginBottom: '15px' }}>Global State Debug: Edited Images (Crops)</h2>
-        {editedImages.length === 0 ? (
-          <p>No crops generated yet.</p>
-        ) : (
-          <ul style={{ listStyle: 'none', padding: 0 }}>
-            {editedImages.map((img) => (
-              <li key={img.id} style={{ display: 'flex', alignItems: 'center', gap: '15px', marginBottom: '10px', borderBottom: '1px solid #444', paddingBottom: '10px' }}>
-                <img 
-                  src={img.previewUrl} 
-                  alt="Crop preview" 
-                  style={{ width: '100px', height: '100px', objectFit: 'contain', background: '#333' }} 
-                />
-                <div>
-                  <p><strong>ID:</strong> {img.id}</p>
-                  <p><strong>Source ID:</strong> {img.sourceImageId}</p>
-                  <p><strong>Dimensions:</strong> {img.width}x{img.height}</p>
-                  <p><strong>Size:</strong> {(img.size / 1024).toFixed(1)} KB</p>
-                  <div style={{ display: 'flex', gap: '10px', marginTop: '10px' }}>
-                    <button onClick={() => handleQueueCrop(img.id)} style={{ background: '#007bff' }}>
-                      Add to Sheet
-                    </button>
-                    <button onClick={() => removeEditedImage(img.id)}>Remove</button>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
+      {/* CENTER MAIN WORKSPACE: CROP EDITOR */}
+      <div className="flex-1 h-full bg-zinc-950 flex flex-col relative overflow-hidden">
+        <div className="h-16 border-b border-zinc-800 flex items-center justify-center bg-zinc-900 shadow-sm shrink-0">
+          <h2 className="text-base font-semibold text-zinc-300">2. Adjust Crop Area</h2>
+        </div>
+        
+        <div className="flex-1 overflow-y-auto p-8 flex flex-col items-center justify-center relative">
+          {!selectedImage ? (
+            <div className="w-full max-w-md">
+              <Upload />
+              <p className="text-zinc-500 text-sm text-center mt-4">Upload a photo to begin cropping.</p>
+            </div>
+          ) : (
+            <Crop 
+              key={selectedImage.id} 
+              sourceImage={selectedImage} 
+              onCropGenerated={() => {
+                const currentIndex = sourceImages.findIndex(img => img.id === selectedImageId);
+                if (currentIndex >= 0 && currentIndex < sourceImages.length - 1) {
+                  setSelectedImageId(sourceImages[currentIndex + 1].id);
+                }
+              }}
+              onPrevImage={() => {
+                const currentIndex = sourceImages.findIndex(img => img.id === selectedImageId);
+                if (currentIndex > 0) setSelectedImageId(sourceImages[currentIndex - 1].id);
+              }}
+              onNextImage={() => {
+                const currentIndex = sourceImages.findIndex(img => img.id === selectedImageId);
+                if (currentIndex >= 0 && currentIndex < sourceImages.length - 1) {
+                  setSelectedImageId(sourceImages[currentIndex + 1].id);
+                }
+              }}
+              hasPrevImage={sourceImages.findIndex(img => img.id === selectedImageId) > 0}
+              hasNextImage={sourceImages.findIndex(img => img.id === selectedImageId) >= 0 && sourceImages.findIndex(img => img.id === selectedImageId) < sourceImages.length - 1}
+            />
+          )}
+        </div>
       </div>
+
+      {/* RIGHT SIDEBAR: EXPORT SETTINGS */}
+      <div className="w-[400px] lg:w-[450px] h-full flex flex-col border-l border-zinc-800 bg-zinc-900/50 overflow-y-auto custom-scrollbar z-10 shadow-xl shrink-0">
+        <div className="h-16 border-b border-zinc-800 flex items-center justify-center bg-zinc-900 shadow-sm shrink-0">
+          <h2 className="text-base font-semibold text-zinc-300">3. Export Settings</h2>
+        </div>
+        <div className="flex-1 p-6">
+          <Export />
+        </div>
+      </div>
+
     </div>
   );
 }
-
-export default App;

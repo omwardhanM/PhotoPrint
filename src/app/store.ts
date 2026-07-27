@@ -34,7 +34,7 @@ export const useAppStore = create<AppState>((set) => ({
     drawCutLines: true,
     cutLineStyle: 'dashed-grid',
     drawPhotoFrame: true,
-    exportQuality: { preset: 'original' },
+    exportQuality: { preset: 'best' },
   },
 
   addSourceImage: (image) => 

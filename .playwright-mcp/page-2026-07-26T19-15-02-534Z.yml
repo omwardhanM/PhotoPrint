@@ -1,0 +1,41 @@
+- generic [ref=f13e3]:
+  - generic [ref=f13e4]:
+    - generic [ref=f13e5]:
+      - heading "Passport Photo Generator" [level=1] [ref=f13e6]
+      - paragraph [ref=f13e11]: Fast, simple PDF layouts for printing.
+    - generic [ref=f13e12]:
+      - generic [ref=f13e13]:
+        - heading "1. Upload Image" [level=2] [ref=f13e14]
+        - generic [ref=f13e15] [cursor=pointer]:
+          - generic [ref=f13e20]: Click or drag image here
+          - generic [ref=f13e21]: Supports JPG, PNG, and HEIC
+      - generic [ref=f13e22]:
+        - heading "3. Export Settings" [level=2] [ref=f13e23]
+        - generic [ref=f13e24]:
+          - generic [ref=f13e26]:
+            - generic [ref=f13e27]:
+              - generic [ref=f13e28]: Paper Size
+              - combobox [ref=f13e29] [cursor=pointer]:
+                - option "A4 (210 × 297 mm)" [selected]
+                - option "A3 (297 × 420 mm)"
+                - option "4x6 Photo (102 × 152 mm)"
+            - generic [ref=f13e30]:
+              - generic [ref=f13e31]: Orientation
+              - generic [ref=f13e32]:
+                - button "Portrait" [ref=f13e33]
+                - button "Landscape" [ref=f13e34]
+            - generic [ref=f13e35]:
+              - generic [ref=f13e36]: Cut Marks
+              - generic [ref=f13e37]:
+                - button "None" [ref=f13e38]
+                - button "Grid" [ref=f13e39]
+                - button "Corners" [ref=f13e40]
+            - generic [ref=f13e41]:
+              - generic [ref=f13e42] [cursor=pointer]: Auto-fill entire page
+              - generic [ref=f13e47] [cursor=pointer]: Draw photo borders
+          - button "Generate Print Sheet (0 photos)" [disabled] [ref=f13e52]
+  - generic [ref=f13e53]:
+    - heading "2. Adjust Crop Area" [level=2] [ref=f13e55]
+    - generic [ref=f13e57]:
+      - heading "No Image Selected" [level=3] [ref=f13e62]
+      - paragraph [ref=f13e63]: Upload a photo in the sidebar to begin cropping.

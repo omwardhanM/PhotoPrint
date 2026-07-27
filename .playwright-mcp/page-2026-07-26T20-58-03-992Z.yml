@@ -1,0 +1,48 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - heading "Passport Photo Generator" [level=1] [ref=e6]
+      - paragraph [ref=e11]: Fast, simple PDF layouts for printing.
+    - generic [ref=e13]:
+      - heading "1. Upload Image" [level=2] [ref=e14]
+      - generic [ref=e15] [cursor=pointer]:
+        - generic [ref=e20]: Click or drag image here
+        - generic [ref=e21]: Supports JPG, PNG, and HEIC
+  - generic [ref=e22]:
+    - heading "2. Adjust Crop Area" [level=2] [ref=e24]
+    - generic [ref=e26]:
+      - heading "No Image Selected" [level=3] [ref=e31]
+      - paragraph [ref=e32]: Upload a photo in the sidebar to begin cropping.
+  - generic [ref=e33]:
+    - heading "3. Export Settings" [level=2] [ref=e35]
+    - generic [ref=e37]:
+      - generic [ref=e39]:
+        - generic [ref=e40]:
+          - generic [ref=e41]: Paper Size
+          - combobox [ref=e42] [cursor=pointer]:
+            - option "A4 (210 × 297 mm)" [selected]
+            - option "A3 (297 × 420 mm)"
+            - option "4x6 Photo (102 × 152 mm)"
+        - generic [ref=e43]:
+          - generic [ref=e44]: Orientation
+          - generic [ref=e45]:
+            - button "Portrait" [ref=e46]
+            - button "Landscape" [ref=e47]
+        - generic [ref=e48]:
+          - generic [ref=e49]: Cut Marks
+          - generic [ref=e50]:
+            - button "None" [ref=e51]
+            - button "Grid" [ref=e52]
+            - button "Corners" [ref=e53]
+        - generic [ref=e54]:
+          - generic [ref=e55]: Print Quality
+          - generic [ref=e56]:
+            - button "Fast" [ref=e57]
+            - button "Good" [ref=e58]
+            - button "Best" [ref=e59]
+            - button "Max" [ref=e60]
+            - button "Custom" [ref=e61]
+        - generic [ref=e62]:
+          - generic [ref=e63] [cursor=pointer]: Auto-fill entire page
+          - generic [ref=e68] [cursor=pointer]: Draw photo borders
+      - button "Generate Print Sheet" [disabled] [ref=e74]

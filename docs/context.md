@@ -97,20 +97,21 @@ Because this app handles raw images entirely in-memory, you **MUST** respect the
 
 ## 6. Current State & Next Steps (Phase 2 -> Phase 3)
 
-### Current State (Phase 2 Completed)
+### Current State (UI Structural Phase Completed)
 - **Engine is rock solid.** The math, memory management, and PDF generation work perfectly.
 - **Strictly Typed:** The project is under `strict: true` TypeScript rules. No `any` casts.
 - **Zero bloat:** Unnecessary dependencies (like `uuid`, `html2canvas`) have been purged. Native APIs (like `crypto.randomUUID()`) are used instead.
-- **UI is functional only:** The current UI uses raw HTML `<input>`, standard buttons, and basic flexbox. It is a debug interface designed to test the engine.
+- **UI Structure is wired up:** The 3-panel layout, tooltips, nested constraints, and interactive logic (e.g., disabling buttons until all images are cropped, hidden triggers) are fully functional and wireframed using Tailwind CSS. It is now ready for high-fidelity visual styling.
 
-### Next Step: Phase 3 (Production UI)
-When the user asks to start building the UI, the goal is to transform `App.tsx`, `Upload.tsx`, `Crop.tsx`, and `Export.tsx` into a **premium, gorgeous, responsive interface**.
+### Next Step: Phase 3 (Visual Design & Hi-Fi UI)
+When the user asks to start building the UI, the goal is to transform the wireframed structure into a **premium, gorgeous, responsive interface**.
 
 **AI Directives for Phase 3:**
-1. Do not break the underlying engine logic. Only change the UI layer.
-2. `Export.tsx` is currently a 350+ line monolith. It should be split into smaller UI components (e.g., `SettingsPanel`, `PrintQueue`, `PdfPreviewer`).
-3. Retain the exact same data flow (Zustand store -> UI -> Engine).
-4. Feel free to introduce CSS Modules, Tailwind, or styled-components *if the user requests or permits it*, but ensure the premium aesthetic is prioritized.
+1. **CRITICAL:** Before styling, you MUST read `docs/UI_STRUCTURE.md`. It contains the absolute source of truth for the DOM structure, hidden logic, and disabled states. Do not break structural nesting or `id`s.
+2. Do not break the underlying engine logic. Only apply visual CSS/Tailwind styles.
+3. `Export.tsx` is currently a 300+ line monolith. It can be split into smaller UI components (e.g., `SettingsPanel`, `PrintQueue`, `PdfPreviewer`) if needed for maintainability.
+4. Retain the exact same data flow (Zustand store -> UI -> Engine).
+5. Ensure the premium aesthetic is prioritized (smooth transitions, dark mode if requested, high-end styling).
 
 ## AI Development Rules (Reminder)
 - Prioritize correctness over cleverness.

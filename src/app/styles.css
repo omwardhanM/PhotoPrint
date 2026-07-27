@@ -1,37 +1,38 @@
-body {
-  margin: 0;
-  padding: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: #1a1a1a;
-  color: #ffffff;
-  line-height: 1.5;
+@import "tailwindcss";
+
+@theme {
+  --color-zinc-850: #1f1f22;
+  --color-zinc-925: #131316;
 }
 
-* {
-  box-sizing: border-box;
+@layer base {
+  :root {
+    --background: #09090b;
+    --foreground: #fafafa;
+    --border: #27272a;
+  }
+  
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 }
 
-h1, h2, h3, p {
-  margin-top: 0;
+/* Elegant, non-intrusive scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
-
-button {
-  cursor: pointer;
-  padding: 6px 12px;
-  background: #333;
-  color: white;
-  border: 1px solid #555;
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #3f3f46;
   border-radius: 4px;
 }
-
-button:hover {
-  background: #444;
-}
-
-input[type="file"] {
-  padding: 10px;
-  border: 1px dashed #555;
-  border-radius: 4px;
-  width: 100%;
-  background: #2a2a2a;
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #52525b;
 }
