@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from 'react';
 import { Upload } from '../features/upload/Upload';
 import { Crop } from '../features/crop/Crop';
 import { Export } from '../features/pdf/Export';
-import { NotFound } from './NotFound';
 import { useAppStore } from './store';
 import { triggerHaptic } from '../shared/utils';
 import { Image as ImageIcon, Crop as CropIcon, Settings, X, ShieldCheck, CheckCircle2, ChevronLeft, Info } from 'lucide-react';
@@ -13,25 +12,12 @@ export default function App() {
   const removeSourceImage = useAppStore((state) => state.removeSourceImage);
 
   const [selectedImageId, setSelectedImageId] = useState<string | null>(null);
-  const [is404, setIs404] = useState(false);
   const [mobileView, setMobileView] = useState<'upload' | 'editor'>('upload');
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
   const prevSourceImagesLength = useRef(sourceImages.length);
 
-  useEffect(() => {
-    const handleLocationChange = () => {
-      if (window.location.pathname !== '/') {
-        setIs404(true);
-      } else {
-        setIs404(false);
-      }
-    };
 
-    handleLocationChange();
-    window.addEventListener('popstate', handleLocationChange);
-    return () => window.removeEventListener('popstate', handleLocationChange);
-  }, []);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -82,9 +68,6 @@ export default function App() {
   const selectedImage = sourceImages.find(img => img.id === selectedImageId);
   const selectedIndex = sourceImages.findIndex(img => img.id === selectedImageId);
 
-  if (is404) {
-    return <NotFound />;
-  }
 
   return (
     <div className="flex h-screen w-full bg-black text-zinc-100 overflow-hidden font-sans selection:bg-accent selection:text-white pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
