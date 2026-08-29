@@ -1,7 +1,21 @@
 {
-  "name": "a4-pdf",
+  "name": "photoprint",
+  "description": "A 100% offline, privacy-first passport photo PDF generator",
+  "version": "1.0.0",
+  "author": "Omwardhan Mishra",
+  "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/omwardhanM/PhotoPrint.git"
+  },
+  "keywords": [
+    "react",
+    "pdf",
+    "privacy",
+    "offline",
+    "passport-photo"
+  ],
   "private": true,
-  "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,6 +26,7 @@
   "dependencies": {
     "heic-decode": "^2.1.0",
     "jspdf": "^4.2.1",
+    "lucide-react": "^1.27.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "zustand": "^5.0.14"

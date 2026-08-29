@@ -1,38 +1,131 @@
 @import "tailwindcss";
 
 @theme {
-  --color-zinc-850: #1f1f22;
-  --color-zinc-925: #131316;
+  --color-accent: #eb5e28; /* Spicy Paprika */
+  
+  --color-black: #11100f; /* Darker Carbon Black */
+  --color-white: #fffcf2; /* Floral White */
+  
+  /* High Contrast Charcoal Brown and Dust Grey scale */
+  --color-zinc-950: #1a1817;
+  --color-zinc-900: #252422; /* Carbon Black */
+  --color-zinc-800: #403d39; /* Charcoal Brown */
+  --color-zinc-700: #57524c;
+  --color-zinc-600: #706a62;
+  --color-zinc-500: #8c857b;
+  --color-zinc-400: #a8a095;
+  --color-zinc-300: #bfb7ae;
+  --color-zinc-200: #ccc5b9; /* Dust Grey */
+  --color-zinc-100: #e8e4db;
+  --color-zinc-50: #fffcf2; /* Floral White */
 }
 
 @layer base {
   :root {
-    --background: #09090b;
-    --foreground: #fafafa;
-    --border: #27272a;
+    --background: #11100f;
+    --foreground: #fffcf2;
+    --border: #403d39;
+    --surface: #252422;
   }
   
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
+  /* Hide number input spinners for a cleaner UI */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
 }
 
-/* Elegant, non-intrusive scrollbar */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* Tactile, recessed scrollbar */
+@media (pointer: fine) {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    border: 4px solid transparent;
+    background-clip: padding-box;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #57524c; /* zinc-700 */
+    border-radius: 12px;
+    border: 4px solid transparent;
+    background-clip: padding-box;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #706a62; /* zinc-600 */
+    border: 4px solid transparent;
+    background-clip: padding-box;
+  }
 }
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
+
+/* Hide scrollbars on touch devices completely for cleaner UI */
+@media (pointer: coarse) {
+  .custom-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .custom-scrollbar {
+    scrollbar-width: none;
+  }
 }
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #3f3f46;
-  border-radius: 4px;
+
+/* Tactile / Neu-skeumorphic Utilities */
+.tactile-btn {
+  box-shadow: 
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -2px 0 0 rgba(0, 0, 0, 0.15),
+    0 4px 6px -1px rgba(0, 0, 0, 0.3),
+    0 2px 4px -2px rgba(0, 0, 0, 0.4);
 }
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #52525b;
+.tactile-btn:active:not(:disabled) {
+  box-shadow: 
+    inset 0 2px 5px rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px rgba(0, 0, 0, 0.6),
+    0 0 0 rgba(0,0,0,0);
+  transform: translateY(2px);
+}
+.tactile-btn-accent {
+  box-shadow: 
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -2px 0 0 rgba(0, 0, 0, 0.2),
+    0 4px 12px rgba(235, 94, 40, 0.35),
+    0 2px 4px rgba(0, 0, 0, 0.4);
+}
+.tactile-btn-accent:active:not(:disabled) {
+  box-shadow: 
+    inset 0 3px 6px rgba(0, 0, 0, 0.5),
+    inset 0 1px 2px rgba(0, 0, 0, 0.7);
+  transform: translateY(2px);
+}
+
+.tactile-panel {
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+    0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.tactile-recessed {
+  box-shadow: 
+    inset 0 2px 6px rgba(0, 0, 0, 0.54),
+    inset 0 1px 2px rgba(0, 0, 0, 0.72),
+    0 1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Glow effects */
+.glow-accent {
+  box-shadow: 0 0 20px rgba(235, 94, 40, 0.2);
 }

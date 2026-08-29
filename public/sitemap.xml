@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- 
+    Since this is a Single Page Application (SPA) where everything happens on the client side,
+    there is only one core page to index: the root URL.
+  -->
+  <url>
+    <loc>https://photoprint.pages.dev/</loc>
+    <lastmod>2026-07-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

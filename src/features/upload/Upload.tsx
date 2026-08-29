@@ -1,8 +1,10 @@
 import { useRef, useState, type FC, type ChangeEvent } from 'react';
 import { useAppStore } from '../../app/store';
+import { triggerHaptic, generateId } from '../../shared/utils';
 import type { SourceImage } from '../../shared/types';
+import { UploadCloud, Loader2 } from 'lucide-react';
 
-export const Upload: FC = () => {
+export const Upload: FC<{ className?: string }> = ({ className = '' }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
@@ -10,6 +12,8 @@ export const Upload: FC = () => {
 
   const processFiles = (files: FileList | null) => {
     if (!files || files.length === 0) return;
+    
+    triggerHaptic(15);
 
     const currentNames = new Set(useAppStore.getState().sourceImages.map(img => img.filename));
 
@@ -45,7 +49,7 @@ export const Upload: FC = () => {
 
       img.onload = () => {
         const newImage: SourceImage = {
-          id: crypto.randomUUID(),
+          id: generateId(),
           url,
           filename: finalName,
           width: img.width,
@@ -115,7 +119,7 @@ export const Upload: FC = () => {
 
       const url = URL.createObjectURL(blob);
       const newImage: SourceImage = {
-        id: crypto.randomUUID(),
+        id: generateId(),
         url,
         filename: finalName,
         width: imageData.width,
@@ -135,8 +139,9 @@ export const Upload: FC = () => {
 
   return (
     <div 
-      className={`relative flex flex-col items-center justify-center p-8 min-h-[160px] rounded-xl border-2 transition-all duration-200 cursor-pointer shadow-sm
-        ${isDragging ? 'border-blue-500 bg-blue-500/10' : 'border-dashed border-zinc-700 hover:border-zinc-500 bg-zinc-950'}
+      className={`relative flex flex-col items-center justify-center p-8 min-h-[160px] rounded-xl border-2 transition-all duration-300 cursor-pointer shadow-sm group tactile-recessed
+        ${isDragging ? 'border-accent bg-accent/10 glow-accent' : 'border-dashed border-zinc-700/60 hover:border-zinc-500/60 hover:bg-black/60 bg-black/40'}
+        ${className}
       `}
       onClick={() => fileInputRef.current?.click()}
       onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
@@ -153,26 +158,19 @@ export const Upload: FC = () => {
       />
       
       {isProcessing ? (
-        <div className="flex flex-col items-center text-blue-500">
-          <svg className="animate-spin w-8 h-8 mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-          </svg>
+        <div className="flex flex-col items-center text-accent">
+          <Loader2 className="w-8 h-8 mb-3 animate-spin opacity-80" strokeWidth={2} />
           <span className="text-sm font-semibold tracking-wide">Processing Image...</span>
         </div>
       ) : (
         <>
-          <div className={`mb-3 transition-colors duration-200 ${isDragging ? 'text-blue-500' : 'text-zinc-400'}`}>
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="17 8 12 3 7 8"></polyline>
-              <line x1="12" y1="3" x2="12" y2="15"></line>
-            </svg>
+          <div className={`mb-3 transition-all duration-300 transform group-hover:-translate-y-1 ${isDragging ? 'text-accent scale-110' : 'text-zinc-500 group-hover:text-zinc-400'}`}>
+            <UploadCloud size={36} strokeWidth={1.5} />
           </div>
-          <div className="text-base text-zinc-200 font-semibold mb-1">
+          <div className={`text-base font-semibold mb-1 transition-colors ${isDragging ? 'text-accent' : 'text-zinc-200'}`}>
             Click or drag image here
           </div>
-          <div className="text-xs text-zinc-500 font-medium">
+          <div className="text-xs text-zinc-500 font-medium tracking-wide">
             Supports JPG, PNG, HEIC and more
           </div>
         </>

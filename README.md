@@ -1,32 +1,55 @@
-# React + TypeScript + Vite
+# PhotoPrint
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+[![Live Demo](https://img.shields.io/badge/Live-photoprint.pages.dev-emerald.svg)](https://photoprint.pages.dev)
+[![GitHub Pages](https://img.shields.io/badge/Mirror-GitHub_Pages-black.svg)](https://omwardhanm.github.io/PhotoPrint/)
 
-Currently, two official plugins are available:
+**PhotoPrint** is a 100% offline, privacy-first client-side web application that lets you generate print-ready PDF sheets of your passport/ID photos. Designed with mechanical precision and digital warmth.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🔒 Privacy First (100% Offline)
+Zero network requests. Zero backend servers. Your images never leave your device. 
+All image cropping, processing, and PDF generation happens entirely in your local browser using WebAssembly and client-side JavaScript. Once the site is loaded, it works completely offline.
 
-## React Compiler
+## ✨ Features
+* **Smart Auto-Fill:** Automatically calculates and arranges the maximum number of photos that can fit on your selected paper size.
+* **Precision Cropping:** Drag, zoom, and align your photos with standard aspect ratios and grid overlays.
+* **Dynamic Cut Marks:** Generate professional print sheets with corner cut marks or dashed grid lines for easy trimming.
+* **Customizable Exports:** Choose paper size (A4, A3, 4x6), orientation (Portrait/Landscape), and print quality (Fast to Max DPI).
+* **Neuromorphic Design:** A highly polished, token-driven tactile UI tailored specifically for productivity.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🚀 Live Demo
+You can use the app instantly without installing anything:
+* Primary: [photoprint.pages.dev](https://photoprint.pages.dev)
+* Mirror: [omwardhanm.github.io/PhotoPrint/](https://omwardhanm.github.io/PhotoPrint/)
 
-## Expanding the Oxlint configuration
+## 🛠️ Local Development
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+### Prerequisites
+* Node.js (v18 or higher recommended)
+* npm
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+### Installation
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/omwardhanM/PhotoPrint.git
+   cd PhotoPrint
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+4. Build for production:
+   ```bash
+   npm run build
+   ```
+
+## 📜 License
+This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)** - see the [LICENSE](LICENSE) file for details.

@@ -46,16 +46,22 @@ export const useAppStore = create<AppState>((set) => ({
       if (imageToRemove) {
         URL.revokeObjectURL(imageToRemove.url);
       }
+      
+      const editedIdsToRemove = new Set<string>();
+      
+      const newEditedImages = state.editedImages.filter(img => {
+        if (img.sourceImageId === id) {
+          editedIdsToRemove.add(img.id);
+          URL.revokeObjectURL(img.previewUrl);
+          return false;
+        }
+        return true;
+      });
+      
       return {
         sourceImages: state.sourceImages.filter(img => img.id !== id),
-        // Also remove any child edited images
-        editedImages: state.editedImages.filter(img => {
-          if (img.sourceImageId === id) {
-            URL.revokeObjectURL(img.previewUrl);
-            return false;
-          }
-          return true;
-        })
+        editedImages: newEditedImages,
+        printItems: state.printItems.filter(item => !editedIdsToRemove.has(item.editedImageId))
       };
     }),
 
@@ -79,7 +85,27 @@ export const useAppStore = create<AppState>((set) => ({
     set((state) => ({ printItems: [...state.printItems, item] })),
 
   removePrintItem: (id) =>
-    set((state) => ({ printItems: state.printItems.filter(item => item.id !== id) })),
+    set((state) => {
+      const itemToRemove = state.printItems.find(item => item.id === id);
+      const newPrintItems = state.printItems.filter(item => item.id !== id);
+      
+      let newEditedImages = state.editedImages;
+      if (itemToRemove) {
+        const isStillUsed = newPrintItems.some(item => item.editedImageId === itemToRemove.editedImageId);
+        if (!isStillUsed) {
+          const editedToRemove = state.editedImages.find(img => img.id === itemToRemove.editedImageId);
+          if (editedToRemove) {
+            URL.revokeObjectURL(editedToRemove.previewUrl);
+          }
+          newEditedImages = state.editedImages.filter(img => img.id !== itemToRemove.editedImageId);
+        }
+      }
+      
+      return { 
+        printItems: newPrintItems,
+        editedImages: newEditedImages
+      };
+    }),
 
   updatePrintItemCopies: (id, copies) =>
     set((state) => ({
